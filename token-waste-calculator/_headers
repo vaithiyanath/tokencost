@@ -1,0 +1,19 @@
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
+
+/
+  Cache-Control: no-cache
+
+/setup
+  Cache-Control: no-cache
+
+/setup.html
+  Cache-Control: no-cache
+
+/app.js
+  Cache-Control: no-cache
+
+/pricing.js
+  Cache-Control: no-cache

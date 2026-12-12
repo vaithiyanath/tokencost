@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src http://127.0.0.1:8877; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Understand AI token consumption, compare LLM optimization strategies, and forecast potential cost savings with a privacy-first AI FinOps toolkit.">
+  <meta name="author" content="Vaithiyanathan Sriram">
+  <title>TokenCost | AI FinOps &amp; Token Optimization</title>
+  <link rel="canonical" href="https://cost.tokencost.workers.dev/">
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TokenCost">
+  <meta property="og:title" content="TokenCost | AI FinOps &amp; Token Optimization">
+  <meta property="og:description" content="Understand AI token consumption, compare LLM optimization strategies, and forecast potential cost savings with a privacy-first AI FinOps toolkit.">
+  <meta property="og:url" content="https://cost.tokencost.workers.dev/">
+  <meta property="og:image" content="https://cost.tokencost.workers.dev/social-preview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="TokenCost, FinOps for AI and LLM Workloads. Optimize AI usage and reduce LLM costs.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="TokenCost | AI FinOps &amp; Token Optimization">
+  <meta name="twitter:description" content="Understand AI token consumption, compare LLM optimization strategies, and forecast potential cost savings with a privacy-first AI FinOps toolkit.">
+  <meta name="twitter:image" content="https://cost.tokencost.workers.dev/social-preview.png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="pricing.js"></script>
+  <script defer src="case-studies.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#inputs-title">Skip to calculator</a>
+  <header class="site-header">
+    <a class="wordmark" href="./"><img class="brand-icon" src="logo.svg" alt="" width="34" height="34">TokenCost</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#workspace">Dashboard</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#pricing">Model Pricing</a>
+      <a href="setup.html">Setup guide</a>
+    </nav>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" hidden>Dark theme</button>
+  </header>
+  <main class="dashboard">
+    <header class="hero">
+      <div>
+        <p class="product-tagline">FinOps for AI &amp; LLM Workloads</p>
+        <h1>Optimize AI Usage. Reduce LLM Costs.</h1>
+        <p>TokenCost is a privacy-first AI FinOps toolkit that helps engineering teams understand LLM token consumption, identify optimization opportunities, compare usage before and after optimization, and forecast potential cost savings.</p>
+        <div class="hero-actions">
+          <a class="nav-action" href="#workspace">Analyze Usage</a>
+          <a class="secondary-action" id="explore-demo" href="#workspace">Explore Demo</a>
+          <a class="secondary-action" href="setup.html">Setup Guide</a>
+        </div>
+      </div>
+      <aside class="hero-proof" aria-label="Illustrative demo comparison">
+        <p class="hero-proof-label">Illustrative demo · cost per run</p>
+        <p class="hero-proof-value">$0.0196 <span>estimated cost saved</span></p>
+        <label>Baseline <strong>$0.0532</strong><progress value="532" max="532"></progress></label>
+        <label>Optimized <strong>$0.0336</strong><progress value="336" max="532"></progress></label>
+        <p>Same task, two token profiles. Sample rates and usage.</p>
+      </aside>
+    </header>
+    <section class="panel information-section positioning" aria-labelledby="positioning-title">
+      <h2 id="positioning-title">From usage history to optimization decisions</h2>
+      <div class="rates">
+        <p><strong>Traditional usage dashboards</strong><br>Report token consumption and track historical usage and expenditure.</p>
+        <p><strong>TokenCost</strong><br>Compare baseline and optimized workloads, identify candidate changes, estimate the effect of tools before installation, compare recorded usage afterward, and forecast potential cost savings.</p>
+      </div>
+    </section>
+
+    <div id="workspace" class="page-heading">
+      <div>
+        <h2>Usage &amp; savings dashboard</h2>
+        <p>Compare one model across two successful runs of the same task.</p>
+      </div>
+      <button id="example" type="button" class="sample-button">Reload demo data</button>
+    </div>
+    <form id="calculator" autocomplete="off" aria-describedby="privacy-note">
+      <section class="panel input-panel" aria-labelledby="inputs-title">
+        <h2 id="inputs-title" tabindex="-1">Load usage for comparison</h2>
+        <p>Choose a provider and date range, or use counts from a usage report.</p>
+        <noscript><p>Enable JavaScript to calculate results in your browser.</p></noscript>
+        <fieldset id="local-usage">
+          <legend>Connect local usage</legend>
+          <p id="local-usage-link" class="field-hint">First time here? <a href="setup.html#automatic-usage">Set up the local connector</a>.</p>
+          <label>Load this usage as
+            <select id="local-run">
+              <option value="baseline">Baseline · before using the tools</option>
+              <option value="optimized">Optimized · already using the tools</option>
+            </select>
+          </label>
+          <div class="connector-fields">
+            <label>Usage source
+              <select id="local-source">
+                <option>Codex</option>
+                <option>Claude Code</option>
+                <option>Gemini on Vertex AI</option>
+              </select>
+            </label>
+            <label>Usage period
+              <select id="local-hours">
+                <option value="1">Last hour</option>
+                <option value="24" selected>Last 24 hours</option>
+                <option value="168">Last 7 days</option>
+                <option value="custom">Custom date and time</option>
+              </select>
+            </label>
+            <label>Model from usage logs
+              <select id="local-model" disabled><option value="">Load usage to see models</option></select>
+            </label>
+          </div>
+          <div id="local-custom-period" hidden>
+            <div class="rates">
+              <label>From date and time <input id="local-start" type="datetime-local" aria-describedby="local-timezone"></label>
+              <label>To date and time <input id="local-end" type="datetime-local" aria-describedby="local-timezone"></label>
+            </div>
+            <p id="local-timezone" class="field-hint"></p>
+          </div>
+          <label id="local-project-label" hidden>Google Cloud project ID <input id="local-project" type="text" spellcheck="false"></label>
+          <button id="load-local-usage" class="primary" type="button">Load usage</button>
+          <p id="local-usage-status" role="status"></p>
+        </fieldset>
+        <div class="input-actions">
+          <details class="upload">
+            <summary>Upload CSV</summary>
+            <div class="upload-content">
+              <label for="usage-file">Choose a usage CSV file</label>
+              <input id="usage-file" type="file" accept=".csv,text/csv" aria-describedby="upload-help privacy-note">
+              <p id="upload-help"><a href="usage-template.csv" download>Download the CSV template</a> and replace the example counts.</p>
+              <p id="upload-status" role="status"></p>
+            </div>
+          </details>
+          <details class="upload">
+            <summary>Import provider usage</summary>
+            <div class="upload-content">
+              <label>Provider
+                <select id="usage-provider">
+                  <option value="openai">OpenAI</option>
+                  <option value="claude">Claude (Anthropic API)</option>
+                  <option value="vertex">Gemini on Vertex AI</option>
+                </select>
+              </label>
+              <p id="provider-help">Choose a baseline JSON to estimate savings, or add an optimized JSON to compare measured usage. For an agent that makes multiple calls, use a JSON array with one completed response per call.</p>
+              <div class="inputs">
+                <label>Baseline usage JSON <input type="file" id="baseline-provider-file" accept=".json,application/json" aria-describedby="provider-help privacy-note"></label>
+                <label>Optimized usage JSON <input type="file" id="optimized-provider-file" accept=".json,application/json" aria-describedby="provider-help privacy-note"></label>
+              </div>
+              <button id="import-provider" type="button">Import usage</button>
+              <p id="provider-status" role="status"></p>
+            </div>
+          </details>
+        </div>
+        <details class="workspace-settings" id="run-settings">
+          <summary>Enter or edit token counts</summary>
+          <fieldset class="estimate-controls">
+            <legend>Comparison mode</legend>
+            <label class="check-label"><input id="estimate-mode" type="checkbox" checked> Estimate the optimized run from my baseline</label>
+            <label>Assumed uncached input reduction (%)
+              <input id="reduction-rate" type="number" min="0" max="100" step="1" value="20" required aria-describedby="estimate-help">
+            </label>
+            <p id="estimate-help" class="field-hint">20% is a starting assumption you can change. The estimate reduces uncached input only and keeps cached input, cache writes, and output at baseline levels.</p>
+          </fieldset>
+          <div class="inputs">
+            <fieldset>
+              <legend>Baseline run</legend>
+              <p class="field-hint">Your original run before changes.</p>
+              <label>Uncached input <input name="baseline-input" type="number" min="0" max="1000000000000" step="1" required></label>
+              <label>Cached input <input name="baseline-cache" type="number" min="0" max="1000000000000" step="1" value="0" required></label>
+              <label>Output <input name="baseline-output" type="number" min="0" max="1000000000000" step="1" required></label>
+              <label>Cache write <input name="baseline-write" type="number" min="0" max="1000000000000" step="1" value="0" required></label>
+            </fieldset>
+            <fieldset>
+              <legend id="optimized-legend">Optimized run (estimate)</legend>
+              <p id="optimized-hint" class="field-hint">Calculated from your baseline and the percentage above.</p>
+              <label>Uncached input <input name="optimized-input" type="number" min="0" max="1000000000000" step="1" required></label>
+              <label>Cached input <input name="optimized-cache" type="number" min="0" max="1000000000000" step="1" value="0" required></label>
+              <label>Output <input name="optimized-output" type="number" min="0" max="1000000000000" step="1" required></label>
+              <label>Cache write <input name="optimized-write" type="number" min="0" max="1000000000000" step="1" value="0" required></label>
+            </fieldset>
+          </div>
+          <button class="primary" type="submit">Calculate savings</button>
+        </details>
+        <details class="prices" id="cost-settings">
+          <summary>Model pricing</summary>
+          <p id="pricing-status" role="status">Load a recognized model to review reference rates, or enter your own.</p>
+          <button id="apply-reference-pricing" type="button" hidden>Apply standard reference rates</button>
+          <p class="field-hint">Uses standard API rates as a reference. Subscription charges, discounts, long-context premiums, and non-token fees can differ.</p>
+          <fieldset>
+            <legend>USD per million tokens</legend>
+            <p>Enter 0 for any free category.</p>
+            <div class="rates">
+              <label>Uncached input <input name="rate-input" type="number" min="0" max="1000000" step="any"></label>
+              <label>Cached input <input name="rate-cache" type="number" min="0" max="1000000" step="any"></label>
+              <label>Output <input name="rate-output" type="number" min="0" max="1000000" step="any"></label>
+              <label>Cache write <input name="rate-write" type="number" min="0" max="1000000" step="any"></label>
+            </div>
+            <p>Enter the cache-write rate for your retention tier. When the duration or billing tier varies, use a weighted rate based on your workload.</p>
+          </fieldset>
+        </details>
+      </section>
+
+      <section class="panel results" aria-labelledby="results-title">
+        <h2 id="results-title">Savings overview</h2>
+        <p id="data-state" class="data-state" role="status">Demo data · illustrative usage and rates</p>
+        <div class="comparison-switch" role="group" aria-label="Savings comparison mode">
+          <button id="show-pre-install" type="button" aria-pressed="true">Pre-install estimate</button>
+          <button id="show-post-install" type="button" aria-pressed="false">Post-install comparison</button>
+        </div>
+        <div id="results" tabindex="-1" role="group" aria-labelledby="results-title">
+          <div class="result-empty">
+            <div class="empty-chart" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+            <p><strong>Start with your usage</strong></p>
+            <p>Load a baseline or try the sample to see the token and cost comparison.</p>
+          </div>
+        </div>
+        <p class="note">API-equivalent estimated cost — not your actual subscription bill.</p>
+        <section id="period-forecast" class="forecast-settings" aria-labelledby="period-forecast-title" hidden>
+          <h3 id="period-forecast-title">Usage-based forecast</h3>
+          <div id="period-forecast-content" aria-live="polite"></div>
+        </section>
+        <details class="forecast-settings">
+          <summary>Task-based monthly forecast</summary>
+          <label>Comparable runs per month <input id="forecast-runs" inputmode="numeric" placeholder="Enter a run count"></label>
+          <output id="run-forecast" aria-live="polite">Calculate a comparison and enter how often you run the task.</output>
+        </details>
+        <p class="forecast-disclaimer">Forecasts assume consistent workload volume, token distribution and model pricing. Actual costs may vary.</p>
+      </section>
+    </form>
+    <section class="panel tool-section" aria-labelledby="tools-title">
+      <h2 id="tools-title">Tool savings</h2>
+      <p>Load or enter your baseline above to estimate each tool’s savings before installing it. The starting percentages below are examples. Adjust them for your work. <a href="setup.html">Local agent setup guide</a></p>
+      <div class="tool-usage-actions">
+        <button id="load-tool-savings" type="button">Load recorded savings</button>
+        <label>Forecast at the same pace
+          <select id="tool-forecast-days">
+            <option value="30">Next 30 days</option>
+            <option value="90">Next 90 days</option>
+          </select>
+        </label>
+      </div>
+      <p id="tool-usage-status" class="field-hint" role="status"></p>
+      <div class="tool-grid">
+        <article class="tool-card">
+          <h3>RTK</h3>
+          <p>Shortens terminal command output before it reaches your coding agent.</p>
+          <p>Useful for Git operations, shell commands, builds, tests, and repetitive terminal logs. Enter the original and filtered token estimates from the same RTK history entry.</p>
+          <p><a href="https://github.com/rtk-ai/rtk">RTK setup and agent integrations</a></p>
+          <div class="tool-estimate">
+            <p class="tool-projection" role="status">Load or enter a baseline to see this estimate.</p>
+            <details>
+              <summary>Edit RTK assumptions</summary>
+              <label>Shell output share of uncached input (%)
+                <input class="tool-share" type="number" min="0" max="100" step="1" value="20" required>
+              </label>
+              <label>Assumed reduction of that share (%)
+                <input class="tool-cut" type="number" min="0" max="100" step="1" value="50" required>
+              </label>
+            </details>
+          </div>
+          <details class="measured-tool" data-report="rtk">
+            <summary>Record measured RTK output</summary>
+            <p class="report-summary" aria-live="polite">Load recorded savings to read RTK’s last 30 days.</p>
+            <div class="tool-meter" data-unit="estimated tokens">
+              <label>Original estimated tokens <input aria-label="RTK original estimated tokens" type="number" min="0" step="1" max="1000000000000"></label>
+              <label>Filtered estimated tokens <input aria-label="RTK filtered estimated tokens" type="number" min="0" step="1" max="1000000000000"></label>
+              <output aria-live="polite"></output>
+            </div>
+          </details>
+        </article>
+        <article class="tool-card">
+          <h3>Headroom</h3>
+          <p>Compresses context such as logs and structured tool results.</p>
+          <p>Useful for large logs, JSON responses, structured data, and verbose tool output. Compare Headroom estimates for the same request or batch.</p>
+          <p><a href="https://github.com/headroomlabs-ai/headroom">Headroom setup and routing</a></p>
+          <div class="tool-estimate">
+            <p class="tool-projection" role="status">Load or enter a baseline to see this estimate.</p>
+            <details>
+              <summary>Edit Headroom assumptions</summary>
+              <label>Compressible context share of uncached input (%)
+                <input class="tool-share" type="number" min="0" max="100" step="1" value="30" required>
+              </label>
+              <label>Assumed reduction of that share (%)
+                <input class="tool-cut" type="number" min="0" max="100" step="1" value="50" required>
+              </label>
+            </details>
+          </div>
+          <details class="measured-tool" data-report="headroom">
+            <summary>Record measured Headroom output</summary>
+            <p class="report-summary" aria-live="polite">Load recorded savings to read Headroom’s last 30 days.</p>
+            <div class="tool-meter" data-unit="estimated tokens">
+              <label>Original estimated tokens <input aria-label="Headroom original estimated tokens" type="number" min="0" step="1" max="1000000000000"></label>
+              <label>Compressed estimated tokens <input aria-label="Headroom compressed estimated tokens" type="number" min="0" step="1" max="1000000000000"></label>
+              <output aria-live="polite"></output>
+            </div>
+          </details>
+        </article>
+        <article class="tool-card">
+          <h3>Serena</h3>
+          <p>Lets your coding agent look up symbols and callers without reading entire files.</p>
+          <p>Useful for large repositories, symbol navigation, caller and dependency analysis, and focused retrieval. Compare full-file and symbol lookup output in the same unit.</p>
+          <p><a href="https://github.com/oraios/serena">Serena setup and MCP clients</a></p>
+          <div class="tool-estimate">
+            <p class="tool-projection" role="status">Load or enter a baseline to see this estimate.</p>
+            <details>
+              <summary>Edit Serena assumptions</summary>
+              <label>Code reads share of uncached input (%)
+                <input class="tool-share" type="number" min="0" max="100" step="1" value="15" required>
+              </label>
+              <label>Assumed reduction of that share (%)
+                <input class="tool-cut" type="number" min="0" max="100" step="1" value="50" required>
+              </label>
+            </details>
+          </div>
+          <details class="measured-tool">
+            <summary>Record measured Serena output</summary>
+            <div class="tool-meter" data-unit="bytes">
+              <p>Serena has no savings report connected. Compare the full-file and symbol lookup responses using the same unit.</p>
+              <label>Measurement unit
+                <select id="serena-measure-unit"><option value="bytes">Bytes</option><option value="estimated tokens">Estimated tokens</option></select>
+              </label>
+              <label>Full-file response size <input aria-label="Serena full-file response size" type="number" min="0" step="1" max="1000000000000"></label>
+              <label>Serena response size <input aria-label="Serena response size" type="number" min="0" step="1" max="1000000000000"></label>
+              <label>Comparable lookups per month <input id="serena-monthly-uses" inputmode="numeric" placeholder="Optional"></label>
+              <output aria-live="polite"></output>
+            </div>
+          </details>
+        </article>
+      </div>
+    <p class="note">Each estimate applies to the same baseline. Tool savings can overlap, so adding them can overstate the total. Recorded tool savings measure context reduction, independent of provider billing. Compare matching provider runs to evaluate combined savings. API-equivalent estimated cost — not your actual subscription bill.</p>
+    </section>
+    <section id="case-studies" class="panel information-section" aria-labelledby="case-studies-title" hidden>
+      <h2 id="case-studies-title">Real-World Optimization Results</h2>
+      <div id="case-study-results"></div>
+    </section>
+    <section id="how-it-works" class="panel information-section" aria-labelledby="architecture-title">
+      <h2 id="architecture-title">How It Works</h2>
+      <p>The browser does the analysis. Cloudflare Workers serves static files. The optional Python connector runs on your computer and returns usage totals.</p>
+      <figure class="architecture" aria-labelledby="architecture-caption">
+        <ol>
+          <li><strong>Ingest</strong><span>CSV, provider JSON, manual input, or the local connector</span></li>
+          <li><strong>Normalize</strong><span>Uncached input, cache reads, output, and cache writes</span></li>
+          <li><strong>Price</strong><span>Apply model-specific rates or your own price per million tokens</span></li>
+          <li><strong>Compare &amp; forecast</strong><span>Compare runs, evaluate tool scenarios, and multiply by run volume</span></li>
+        </ol>
+        <figcaption id="architecture-caption">Data flow inside the browser. The connector reads local Codex and Claude Code logs or queries Gemini usage metadata through your signed-in Google Cloud CLI.</figcaption>
+      </figure>
+      <p><strong>Stack:</strong> HTML, CSS, vanilla JavaScript, Python standard library, and Cloudflare Workers Static Assets. <a href="setup.html">Read the local setup guide</a>.</p>
+    </section>
+    <section id="pricing" class="panel information-section" aria-labelledby="pricing-title">
+      <h2 id="pricing-title">Model pricing reference</h2>
+      <p id="pricing-reviewed">USD per million tokens. Standard API list rates vary by context length, service tier, modality, and region. You can override rates in the dashboard.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable model pricing table">
+        <table class="pricing-table">
+          <caption>Supported automatic rates</caption>
+          <thead><tr><th scope="col">Provider</th><th scope="col">Model</th><th scope="col">Input</th><th scope="col">Cache read</th><th scope="col">Output</th><th scope="col">Cache write</th><th scope="col">Rate conditions</th></tr></thead>
+          <tbody id="pricing-rows"></tbody>
+        </table>
+      </div>
+      <p class="note">A dash means the catalog does not supply a rate. Subscriptions, storage, tool fees, and negotiated discounts are outside these estimates.</p>
+    </section>
+    <section id="privacy-note" class="panel information-section" aria-labelledby="privacy-title">
+      <h2 id="privacy-title">Privacy by Design</h2>
+      <p>Your usage stays on your device. TokenCost processes selected usage files in browser memory. The optional loopback connector returns usage aggregates without prompts or credentials. TokenCost does not upload your usage to its servers. Cloudflare serves the public application assets.</p>
+      <p>Gemini retrieval uses your signed-in Google Cloud CLI to query your project’s inference metadata. Codex and Claude Code use session logs on your device. The connector accepts requests from the local dashboard or one HTTPS origin you explicitly authorize.</p>
+    </section>
+    <footer class="site-footer">
+      <div class="author-credit">
+        <p><strong>Designed and developed by Vaithiyanathan Sriram.</strong></p>
+        <p>Engineering Leader | Cloud Platform Engineering | SRE | FinOps | AI Cost Optimization</p>
+        <p><a href="https://www.linkedin.com/in/vaithiyanathan-sriram/">LinkedIn</a> · <a href="https://github.com/vaithiyanath/tokencost">GitHub</a> <span>· © 2026 Vaithiyanathan Sriram</span></p>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Set up RTK, Serena, and Headroom on your computer and configure an agent to measure token savings.">
+  <meta name="author" content="Vaithiyanathan Sriram">
+  <title>Setup Guide | TokenCost</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#setup-title">Skip to setup guide</a>
+  <header class="site-header">
+    <a class="wordmark" href="./"><img class="brand-icon" src="logo.svg" alt="" width="34" height="34">TokenCost</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="./">Calculator</a>
+      <a href="./#tools-title">Tool savings</a>
+      <a href="setup.html" aria-current="page">Setup guide</a>
+    </nav>
+  </header>
+  <main class="guide">
+    <header class="page-heading">
+      <div>
+      <h1 id="setup-title" tabindex="-1">Set up your local agent</h1>
+      <p>Use Codex CLI with RTK, Serena, and Headroom in a project on your computer. The calculator is free to use. Your coding agent still uses your existing plan or API billing.</p>
+      </div>
+    </header>
+    <div class="setup-steps">
+      <section class="panel" id="automatic-usage" aria-labelledby="automatic-title">
+        <h2 id="automatic-title">Load usage automatically</h2>
+        <p>The connector reads Codex and Claude Code session counts or Gemini usage from a Google Cloud project you can access. The calculator requests the totals directly from the connector on your computer. Usage is never uploaded to Cloudflare or shared with the site owner.</p>
+        <ol>
+          <li id="download-connector">Download and unzip the <a href="local-usage-connector.zip" download>local usage connector</a>. Open a terminal in the extracted folder.</li>
+          <li>With Python 3 installed, run <code>python3 -B token-waste-calculator/local_usage.py --website-origin https://YOUR-PROJECT.pages.dev</code>. Replace the example address with the exact HTTPS address of this website, without a page path. Leave the connector running.</li>
+          <li>Return to the calculator on this website. Choose a source, a period, and whether to load baseline or post-install usage. Select <strong>Connect and load usage</strong>, allow local network access if prompted, and choose your model if several appear.</li>
+        </ol>
+        <p>If your browser blocks the hosted connection, open <a href="http://127.0.0.1:8877/">the local calculator</a> while the connector is running.</p>
+        <p><strong>Codex and Claude Code:</strong> Run at least one session on this device with usage logging available. Usage on other devices or in browser-only chats may be absent.</p>
+        <p><strong>Gemini on Vertex AI:</strong> Install the Google Cloud CLI and sign in with <code>gcloud auth login</code>. Enter the project ID in the calculator. Your account needs permission to read Cloud Logging, and the project must already have inference metadata logging enabled. <a href="https://docs.cloud.google.com/gemini/platform/models/capabilities/inference-metadata-logging">Google Cloud logging setup</a></p>
+      </section>
+      <section class="panel" aria-labelledby="prepare">
+        <h2 id="prepare">Prepare your project</h2>
+        <p>Install and sign in to Codex CLI, then open a terminal in the Git repository you want to work on. The commands below assume Homebrew for RTK and uv for Serena and Headroom. Use the tool’s installation guide if your system uses a different package manager.</p>
+        <p><a href="https://developers.openai.com/codex/cli/">Codex CLI setup</a> · <a href="https://docs.astral.sh/uv/getting-started/installation/">Install uv</a></p>
+        <p>Before enabling the tools, run a small task in a fresh Codex session and record the provider’s token totals and the checks that passed. Save the prompt and starting revision so you can repeat the comparison.</p>
+      </section>
+      <section class="panel" aria-labelledby="install">
+        <h2 id="install">Install and connect the tools</h2>
+        <div class="tool-grid">
+          <article class="tool-card">
+            <h3>RTK</h3>
+            <p>Install RTK and add its instructions and hook to the current project.</p>
+            <pre><code>brew install rtk
+rtk init --codex
+rtk git status
+rtk gain --history</code></pre>
+            <p>Run the last two commands inside your Git repository to verify filtering and see the measured reduction. Review the project files that setup changes.</p>
+            <p><a href="https://github.com/rtk-ai/rtk">RTK installation guide</a></p>
+          </article>
+          <article class="tool-card">
+            <h3>Serena</h3>
+            <p>Install Serena and register its local MCP server with Codex.</p>
+            <pre><code>uv tool install -p 3.13 serena-agent
+serena init
+serena setup codex</code></pre>
+            <p>Open a fresh Codex session and run <code>/mcp</code> to check the connection. Ask Codex to activate the current project in Serena and find a known symbol.</p>
+            <p><a href="https://oraios.github.io/serena/02-usage/030_clients.html">Serena setup for Codex</a></p>
+          </article>
+          <article class="tool-card">
+            <h3>Headroom</h3>
+            <p>Install Headroom and launch a Codex CLI session through its local proxy.</p>
+            <pre><code>uv tool install --python 3.13 "headroom-ai[all]"
+headroom wrap codex</code></pre>
+            <p>After running a task through the proxy, use <code>headroom savings</code> to see recorded compression estimates.</p>
+            <p><a href="https://github.com/headroomlabs-ai/headroom">Headroom setup and compatible agents</a></p>
+          </article>
+        </div>
+      </section>
+      <section class="panel" aria-labelledby="agent">
+        <h2 id="agent">Create your token-saving agent</h2>
+        <p>Use Codex as the agent. Paste these instructions into a fresh session, or add them to your project’s existing <code>AGENTS.md</code> to reuse them. Preserve any instructions already in the file.</p>
+        <pre class="prompt"><code>Use Serena to find symbols, definitions, and references before reading whole files.
+Use RTK for supported shell commands. Retrieve full output when a decision needs
+detail that the filtered output omitted.
+Use Headroom when this session is launched through its proxy.
+Start with the smallest relevant check and report what actually passed.
+Record tool-level measurements in their original units and provider token
+totals separately. Report unavailable measurements as unavailable.</code></pre>
+        <p>If you enabled Headroom, start the agent with <code>headroom wrap codex</code>. Otherwise start it with <code>codex</code>.</p>
+      </section>
+      <section class="panel" aria-labelledby="measure">
+        <h2 id="measure">Measure the difference</h2>
+        <ol>
+          <li>Repeat the baseline task with the same prompt, starting revision, model, and checks in a fresh session with the tools enabled.</li>
+          <li>Enter or upload your provider’s baseline and optimized usage totals in the calculator. If you only have aggregate input and cached input counts, subtract cached input from aggregate input before entering uncached input.</li>
+          <li>To isolate a tool’s effect, repeat the comparison with only that tool enabled. Keep the tool’s own measurements separate because two tools may reduce the same context.</li>
+        </ol>
+        <a class="nav-action" href="./">Compare your runs</a>
+      </section>
+      <section class="panel" aria-labelledby="provider-records">
+        <h2 id="provider-records">Bring in provider usage</h2>
+        <p>Save usage counts from your own API client after each run. You can save only the usage object and omit the prompt and response. For an agent run with several calls, save the usage objects as an array with one entry per completed call. In the calculator, select <strong>Import provider usage</strong> and choose both JSON files.</p>
+        <ul>
+          <li>OpenAI Responses or Chat Completions uses the response’s <code>usage</code> object. <a href="https://developers.openai.com/api/docs/guides/prompt-caching">OpenAI usage fields</a></li>
+          <li>Anthropic Claude Messages uses the response’s <code>usage</code> object. <a href="https://platform.claude.com/docs/en/api/messages">Claude Messages reference</a></li>
+          <li>Gemini on Vertex AI uses <code>usageMetadata</code> from the GenerateContent response. <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/GenerateContentResponse">Vertex AI response fields</a></li>
+        </ul>
+        <p>If you use a consumer chat subscription, enter counts from your local tool or usage report when available. The calculator reads your files on your device and never asks for API keys or account access.</p>
+      </section>
+    </div>
+    <footer class="site-footer">
+      <p class="author-credit">Designed and developed by Vaithiyanathan Sriram. <a href="https://www.linkedin.com/in/vaithiyanathan-sriram/">LinkedIn</a> · <a href="https://github.com/vaithiyanath/tokencost">GitHub</a> · © 2026 Vaithiyanathan Sriram</p>
+    </footer>
+  </main>
+</body>
+</html>
