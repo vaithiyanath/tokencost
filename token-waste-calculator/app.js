@@ -431,7 +431,9 @@ function optimizationInsights(baseline, amounts) {
   ];
   amounts.forEach((amount, index) => {
     if (amount / spend >= 0.25) {
-      insights.push([tokenLabels[index] + " account for " + percent.format(amount / spend) + " of modeled baseline cost.",
+      const label = tokenLabels[index];
+      const verb = label.endsWith("s") ? "account for" : "accounts for";
+      insights.push([label + " " + verb + " " + percent.format(amount / spend) + " of modeled baseline cost.",
         recommendations[index]]);
     }
   });
