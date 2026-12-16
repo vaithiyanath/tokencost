@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src http://127.0.0.1:8877; form-action 'none'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src http://127.0.0.1:8877 http://127.0.0.1:8878; form-action 'none'; base-uri 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="Understand AI token consumption, compare LLM optimization strategies, and forecast potential cost savings with a privacy-first AI FinOps toolkit.">
   <meta name="author" content="Vaithiyanathan Sriram">
@@ -28,12 +28,15 @@
   <script defer src="pricing.js"></script>
   <script defer src="case-studies.js"></script>
   <script defer src="app.js"></script>
+  <link rel="stylesheet" href="live.css">
+  <script defer src="live.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#inputs-title">Skip to calculator</a>
   <header class="site-header">
     <a class="wordmark" href="./"><img class="brand-icon" src="logo.svg" alt="" width="34" height="34">TokenCost</a>
     <nav class="site-nav" aria-label="Main navigation">
+      <a href="#live-optimization">Live Optimization</a>
       <a href="#workspace">Dashboard</a>
       <a href="#how-it-works">How it works</a>
       <a href="#pricing">Model Pricing</a>
@@ -227,6 +230,60 @@
         <p class="forecast-disclaimer">Forecasts assume consistent workload volume, token distribution and model pricing. Actual costs may vary.</p>
       </section>
     </form>
+    <section id="live-optimization" class="panel" aria-labelledby="live-title">
+      <h2 id="live-title">Live Optimization</h2>
+      <p>Connect the local agent to review recorded usage, filter by task session and compare costs. This panel never uses the calculator demo.</p>
+      <div class="live-row">
+        <label>Local pairing key<input type="password" autocomplete="off" id="live-key" spellcheck="false" placeholder="Run tokencost pair"></label>
+        <button class="primary" type="button" id="live-connect">Connect locally</button>
+        <label>Or open an offline report<input type="file" id="live-file" accept=".json,application/json"></label>
+        <button type="button" id="live-disconnect" hidden>Disconnect &amp; clear</button>
+      </div>
+      <p id="live-state" role="status">Disconnected</p>
+      <details>
+        <summary>Install the agent and troubleshoot connections</summary>
+        <p><a href="tokencost-agent.zip" download>Download the local agent</a>. Extract it, open a terminal in the extracted folder and run these commands with Python 3.9 or newer.</p>
+        <pre><code>python3 -m tokencost init
+python3 -m tokencost doctor
+python3 -m tokencost collect codex
+python3 -m tokencost report &gt; report.json</code></pre>
+        <p>Choose your own installed client. For Claude Code use <code>collect claude</code>. Open the JSON here for offline review. Keep reports outside published folders.</p>
+        <p>For live refresh, add this page’s exact HTTPS or local HTTP origin to <code>origins</code> in the agent’s settings.json. Run <code>python3 -m tokencost start</code>, then <code>python3 -m tokencost pair</code>. Enter the key here and allow local network access. The key stays in memory until disconnect. Use <code>stop</code> before changing settings. File URLs require offline import.</p>
+        <p>Check port 8878 and your origin if pairing fails. Refresh runs every 15 seconds. The existing usage connector on 8877 is separate.</p>
+      </details>
+      <div id="live-data" hidden>
+        <p id="live-tools"></p>
+        <fieldset id="live-filters">
+          <legend>Usage filters</legend>
+          <label>Period<select id="live-range"><option value="1">Today</option><option value="7" selected>Last 7 days</option><option value="30">Last 30 days</option><option value="custom">Custom</option></select></label>
+          <div id="live-dates" hidden><label>From<input type="date" id="live-from"></label><label>Through<input type="date" id="live-to"></label></div>
+          <label>Provider<select id="live-provider"></select></label>
+          <label>Model<select id="live-model"></select></label>
+          <label>Project<select id="live-project"></select></label>
+          <label>Repository<select id="live-repository"></select></label>
+          <label>Session<select id="live-session"></select></label>
+          <label>Method<select id="live-method"></select></label>
+          <label>Developers<input id="live-developers" type="number" value="1" min="1" step="1"></label>
+        </fieldset>
+        <p id="live-count" role="status"></p>
+        <div id="live-results" hidden>
+          <h3>Executive overview</h3>
+          <dl id="live-summary"></dl>
+          <p id="live-basis"></p>
+          <details><summary>Token and optimization breakdown</summary>
+            <dl id="live-tokens"></dl>
+            <p>¹ Subsets where reported. Counts already included in provider totals are never added twice.</p>
+            <ul id="live-methods"></ul>
+            <p>Local token differences are estimates of context size. They do not establish API or subscription savings.</p>
+          </details>
+          <details><summary>Forecast and unit costs</summary>
+            <dl id="live-forecast"></dl><p id="live-assumption"></p>
+          </details>
+          <h3>Recommendations</h3><ul id="live-advice"></ul>
+        </div>
+        <details><summary>Offline benchmark · synthetic fixtures</summary><ul id="live-bench"></ul></details>
+      </div>
+    </section>
     <section class="panel tool-section" aria-labelledby="tools-title">
       <h2 id="tools-title">Tool savings</h2>
       <p>Load or enter your baseline above to estimate each tool’s savings before installing it. The starting percentages below are examples. Adjust them for your work. <a href="setup.html">Local agent setup guide</a></p>

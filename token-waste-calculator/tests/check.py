@@ -149,8 +149,13 @@ def check_release(temporary):
                     "--zip", str(archive)], check=True)
     with ZipFile(archive) as release:
         assert release.testzip() is None
+        assert {"live.js", "live.css", "tokencost-agent.zip"} <= set(release.namelist())
         assert {"pricing.js", "case-studies.js", "social-preview.png"} <= set(release.namelist())
         assert not any(name.endswith(".py") for name in release.namelist())
+    with ZipFile(dist / "tokencost-agent.zip") as agent:
+        assert agent.testzip() is None
+        assert "tokencost/prices.json" in agent.namelist()
+        assert all(name.endswith((".py", ".toml", ".md", "prices.json")) for name in agent.namelist())
     with ZipFile(dist / "local-usage-connector.zip") as connector:
         assert connector.testzip() is None
         assert set(connector.namelist()) >= {"token-dashboard/app.py", "token-waste-calculator/local_usage.py"}

@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tokencost-local-agent"
+version = "0.1.0"
+requires-python = ">=3.9"
+description = "Local TokenCost optimization and FinOps agent"
+
+[project.scripts]
+tokencost = "tokencost.__main__:main"
+
+[tool.setuptools]
+packages = ["tokencost"]
+
+[tool.setuptools.package-data]
+tokencost = ["*.json"]

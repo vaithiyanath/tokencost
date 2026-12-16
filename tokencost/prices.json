@@ -1,0 +1,156 @@
+[
+  {
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "tier": "standard",
+    "updated": "2026-12-12",
+    "source": "https://developers.openai.com/api/docs/pricing",
+    "conditions": "Standard, up to 272K input tokens per request. 30-minute write shown; 12-hour write is $5 per million. Long-context rates differ.",
+    "rates": [
+      2,
+      0.1,
+      10,
+      2.5
+    ]
+  },
+  {
+    "provider": "openai",
+    "model": "gpt-6.2-astra",
+    "tier": "standard",
+    "updated": "2026-12-12",
+    "source": "https://developers.openai.com/api/docs/pricing",
+    "conditions": "Standard, up to 272K input tokens per request. 30-minute write shown; 12-hour write is $20 per million. Long-context rates differ.",
+    "rates": [
+      8,
+      0.4,
+      40,
+      10
+    ]
+  },
+  {
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "tier": "standard",
+    "updated": "2026-12-12",
+    "source": "https://developers.openai.com/api/docs/pricing",
+    "conditions": "Standard, up to 272K input tokens per request. 30-minute write shown; 12-hour write is $0.25 per million. Long-context rates differ.",
+    "rates": [
+      0.1,
+      0.01,
+      0.5,
+      0.125
+    ]
+  },
+  {
+    "provider": "claude",
+    "model": "claude-sonnet-4-6",
+    "tier": "standard",
+    "updated": "2026-12-12",
+    "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "conditions": "Direct API standard across the supported 1M context. Five-minute write shown; one-hour write is $6 per million.",
+    "rates": [
+      3,
+      0.3,
+      15,
+      3.75
+    ]
+  },
+  {
+    "provider": "claude",
+    "model": "claude-sonnet-4-5",
+    "tier": "standard",
+    "updated": "2026-12-12",
+    "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "conditions": "Historical direct API reference (retired November 30, 2026). Five-minute write shown; one-hour write was $6 per million.",
+    "rates": [
+      3,
+      0.3,
+      15,
+      3.75
+    ]
+  },
+  {
+    "provider": "claude",
+    "model": "claude-opus-4-6",
+    "tier": "standard",
+    "updated": "2026-12-12",
+    "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "conditions": "Direct API standard across the supported 1M context. Five-minute write shown; one-hour write is $10 per million.",
+    "rates": [
+      5,
+      0.5,
+      25,
+      6.25
+    ]
+  },
+  {
+    "provider": "claude",
+    "model": "claude-opus-4-5",
+    "tier": "standard",
+    "updated": "2026-12-12",
+    "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "conditions": "Direct API standard, 200K context window. Five-minute write shown; one-hour write is $10 per million. Retires January 22, 2027.",
+    "rates": [
+      5,
+      0.5,
+      25,
+      6.25
+    ]
+  },
+  {
+    "provider": "vertex",
+    "model": "gemini-2.5-pro",
+    "tier": "standard",
+    "updated": "2026-12-12",
+    "source": "https://cloud.google.com/model-garden/pricing",
+    "conditions": "Vertex Standard, up to 200K input tokens per request. Long-context rates and cache storage differ.",
+    "rates": [
+      1.25,
+      0.125,
+      10,
+      null
+    ]
+  },
+  {
+    "provider": "vertex",
+    "model": "gemini-2.5-flash",
+    "tier": "standard",
+    "updated": "2026-12-12",
+    "source": "https://cloud.google.com/model-garden/pricing",
+    "conditions": "Vertex Standard text. Audio and cache storage are priced separately.",
+    "rates": [
+      0.3,
+      0.03,
+      2.5,
+      null
+    ]
+  },
+  {
+    "provider": "vertex",
+    "model": "gemini-2.5-flash-lite",
+    "tier": "standard",
+    "updated": "2026-12-12",
+    "source": "https://cloud.google.com/model-garden/pricing",
+    "conditions": "Vertex Standard text. Audio and cache storage are priced separately.",
+    "rates": [
+      0.1,
+      0.01,
+      0.4,
+      null
+    ]
+  },
+  {
+    "provider": "claude",
+    "model": "claude-haiku-4-5",
+    "tier": "standard",
+    "updated": "2026-12-12",
+    "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "conditions": "Standard direct API with five-minute cache writes.",
+    "rates": [
+      1,
+      0.1,
+      5,
+      1.25
+    ]
+  }
+]

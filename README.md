@@ -4,6 +4,34 @@
 
 [Production site](https://cost.tokencost.workers.dev/) · [Public source](https://github.com/vaithiyanath/tokencost) · [Vaithiyanathan Sriram](https://www.linkedin.com/in/vaithiyanathan-sriram/)
 
+## Live Optimization preview
+
+The new [local agent](INSTALLATION.md) works with Python 3.9+ from the
+repository root. The previous calculator and scanner commands still run
+from token-waste-calculator. Use a private directory for report exports.
+
+    python3 -m tokencost init
+    python3 -m tokencost doctor
+    python3 -m tokencost benchmark --out local-results
+    python3 -m tokencost report > report.json
+
+Open the Live Optimization panel to import report.json. For authenticated
+polling configure an exact allowed origin, then use start, pair and stop.
+Do not publish report files. See [architecture](ARCHITECTURE.md),
+[privacy](PRIVACY.md), [benchmarks](BENCHMARKS.md), [roadmap](ROADMAP.md)
+and [changes](CHANGELOG.md). The previous calculator pricing remains intact.
+
+### Additional local checks from the repository root
+
+    python3 -m unittest discover -s tests
+    TEST_LOOPBACK=1 python3 -m unittest discover -s tests
+    node tests/dashboard.cjs
+
+The last check requires jsdom 26 on NODE_PATH, Node 20+ and a free port
+8878. It uses disposable state and real HTTP with a simulated DOM.
+The Python CLI has no required online installation for source use.
+The separate optional CLI registration examples are in INSTALLATION.md.
+
 ## Problem and solution
 
 Provider usage reports show consumption. Engineering and FinOps teams still need a repeatable way to compare workflows, isolate optimization opportunities, and forecast the cost of similar work. TokenCost compares two token profiles for a single model. It keeps illustrative forecasts, provider-measured usage comparisons, and tool-reported context reductions explicitly labeled.

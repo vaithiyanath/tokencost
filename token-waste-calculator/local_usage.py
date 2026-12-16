@@ -16,6 +16,9 @@ sys.path.insert(0, str(ROOT.parent / "token-dashboard"))
 from app import scan
 
 ASSETS = {
+    "/live.js": ("live.js", "text/javascript; charset=utf-8"),
+    "/live.css": ("live.css", "text/css; charset=utf-8"),
+    "/tokencost-agent.zip": ("tokencost-agent.zip", "application/zip"),
     "/": ("index.html", "text/html; charset=utf-8"),
     "/setup.html": ("setup.html", "text/html; charset=utf-8"),
     "/style.css": ("style.css", "text/css; charset=utf-8"),
